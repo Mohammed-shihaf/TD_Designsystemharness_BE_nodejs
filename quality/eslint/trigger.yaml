@@ -1,0 +1,12 @@
+tool: eslint
+language: javascript
+language_version: "22"
+technique: "Code Quality Auditing"
+classification: "Static Lint Analysis"
+target_files: [../../src/]
+run:
+  command: "npx eslint src/"
+expects:
+  lint_report_generated: true
+verified_in_session: true
+verified_result: "genuinely flagged a real security/detect-object-injection warning on tokens.js's bracket-indexed lookup (tokens[name] on a route param); fixed by switching to a Map. Re-run: clean across all 5 files in src/ under eslint:recommended + security + sonarjs recommended configs"

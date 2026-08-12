@@ -1,0 +1,28 @@
+PROJECT TYPE: Design-System Cross-Framework Test Harness (standalone backend module)
+
+BUILD COMMANDS
+==============
+npm install
+npm test        # runs mocha test suite (real, verified passing)
+npm start        # starts Express server on $PORT or 3000 (Node.js 22)
+
+ARCHITECTURE
+============
+This is a STANDALONE Node.js backend repo - Express only, no frontend.
+It exists separately from the TD_Designsystemharness_BE_nodejs_FE_reactjs_FE_angularjs-
+connected repo, which combines this backend + React + Angular into one
+application. This repo is the backend module in isolation, branched
+per Node.js version - a genuine multi-resource API, not a single
+bare route.
+
+  src/app.js                mounts token/component routers, GET /health
+  src/routes/tokens.js       GET /api/design-tokens, GET /:category
+  src/routes/components.js   GET /api/components, GET /:name
+  src/data/tokens.js         shared token source of truth (Map-based lookup)
+  src/data/components.js     component registry documenting which
+                              tokens each shared component must use
+  test/                      tokens.test.js, components.test.js, health.test.js
+  quality/                   13 real JS code-quality tool fixtures
+
+Branches: designsystemharness_nodejs<18|20|22|24> - one per Node.js version,
+each independently `npm install` + `npm test` verified.
